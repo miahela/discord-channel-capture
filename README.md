@@ -85,28 +85,6 @@ The tests do not sign in to Discord or read real conversations. The browser inte
 | `verify.cjs` | Browser checks using fictional messages. |
 | `docs/demo.html` | Fictional chat used for the screenshot. |
 
-## Publish your copy to GitHub
-
-With Git, GitHub CLI, and Node.js installed, open PowerShell in this folder and run:
-
-```powershell
-.\publish-github.ps1
-```
-
-The script opens GitHub sign-in if needed, creates an initial commit using a GitHub noreply email address, and creates a **public** repository named `discord-channel-capture` in your signed-in account. It adds the project description and topics. It stages only the listed project files and never force-pushes.
-
-Use `-Visibility private` for a private repository or `-RepositoryName another-name` to choose a different name. An existing origin must match the selected account and repository. Repository creation stops if that name is already taken; the script does not overwrite an unrelated repository. When retrying a push to a previously created repository, its visibility is preserved.
-
-If Git reports **dubious ownership** after a sandbox or another Windows account created the repository, run these commands from this project folder in your own PowerShell, then rerun the publish script:
-
-```powershell
-$captureProjectPath = (Resolve-Path .).Path.Replace('\', '/')
-git config --global --add safe.directory "$captureProjectPath"
-.\publish-github.ps1
-```
-
-This adds an ownership exception for this project only. The publish script reports the command when needed and does not change your trusted directories automatically.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
